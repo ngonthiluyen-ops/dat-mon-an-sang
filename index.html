@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đặt món ăn trực tuyến</title>
+  <style>
+    /* ===== PHẦN CSS: TRANG TRÍ & BỐ CỤC ===== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f7;
+      color: #333333;
+      margin: 0;
+      padding: 30px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1d4ed8;
+      margin-bottom: 30px;
+    }
+
+    /* Chia 2 cột lớn: Thực đơn (trái) và Giỏ hàng (phải) */
+    .bo-cuc-chinh {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 25px;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Khu vực thực đơn */
+    .khu-thuc-don {
+      flex: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      min-width: 300px;
+    }
+
+    .the-mon {
+      background-color: white;
+      width: 240px;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+    }
+
+    .the-mon h3 {
+      margin-top: 0;
+    }
+
+    .gia-tien {
+      color: #ea580c;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* Khu vực giỏ hàng & đặt món */
+    .khu-gio-hang {
+      flex: 1;
+      min-width: 320px;
+      background-color: white;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .dong-tien {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+
+    .tong-cong {
+      font-size: 20px;
+      font-weight: bold;
+      color: #16a34a;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 12px;
+    }
+
+    /* Ô nhập liệu và nút bấm */
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      color: white;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .nut-chon { background-color: #ea580c; }
+    .nut-ma { background-color: #1d4ed8; }
+    .nut-dat { background-color: #16a34a; font-weight: bold; padding: 12px; }
+    .nut-huy { background-color: #64748b; }
+
+    /* Hiệu ứng đổi độ sáng khi di chuột vào nút */
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .thong-bao {
+      font-size: 14px;
+      font-weight: bold;
+      min-height: 20px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== PHẦN HTML: KHUNG NỘI DUNG ===== -->
+  <h1>Thực đơn hôm nay</h1>
+
+  <div class="bo-cuc-chinh">
+    <!-- Cột trái: Danh sách món -->
+    <div class="khu-thuc-don">
+      <div class="the-mon">
+        <h3>Thịt vịt luộc</h3>
+        <p>Kèm nước chấm gừng tỏi</p>
+        <p class="gia-tien">180.000đ</p>
+        <button class="nut-chon" onclick="themMon(180000)">+ Thêm vào giỏ</button>
+      </div>
+
+      <div class="the-mon">
+        <h3>Kim chi cải thảo</h3>
+        <p>Vị chua cay vừa ăn</p>
+        <p class="gia-tien">50.000đ</p>
+        <button class="nut-chon" onclick="themMon(50000)">+ Thêm vào giỏ</button>
+      </div>
+
+      <div class="the-mon">
+        <h3>Canh măng vịt</h3>
+        <p>Măng khô ninh mềm</p>
+        <p class="gia-tien">70.000đ</p>
+        <button class="nut-chon" onclick="themMon(70000)">+ Thêm vào giỏ</button>
+      </div>
+
+      <div class="the-mon">
+        <h3>Ốc chuối đậu</h3>
+        <p>Ốc đậu và măng cay thơm ngon</p>
+        <p class="gia-tien">120.000đ</p>
+        <button class="nut-chon" onclick="themMon(120000)">+ Thêm vào giỏ</button>
+      </div>
+    </div>
+
+    <!-- Cột phải: Hóa đơn & Form đặt hàng -->
+    <div class="khu-gio-hang">
+      <h2>Giỏ hàng (<span id="so-mon">0</span> món)</h2>
+
+      <div class="dong-tien">
+        <span>Tạm tính:</span>
+        <span><strong id="tam-tinh">0</strong>đ</span>
+      </div>
+      <div class="dong-tien">
+        <span>Phí giao hàng:</span>
+        <span><strong id="phi-ship">0</strong>đ</span>
+      </div>
+      <div class="dong-tien">
+        <span>Giảm giá:</span>
+        <span>-<strong id="giam-gia">0</strong>đ</span>
+      </div>
+      <div class="dong-tien tong-cong">
+        <span>Thành tiền:</span>
+        <span><span id="thanh-tien">0</span>đ</span>
+      </div>
+
+      <hr>
+
+      <!-- Ô nhập mã giảm giá -->
+      <p><strong>Mã ưu đãi</strong> (GIAM20 hoặc FREESHIP):</p>
+      <input type="text" id="o-ma" placeholder="Nhập mã giảm giá...">
+      <button class="nut-ma" onclick="apDungMa()">Áp dụng mã</button>
+      <p id="thong-bao-ma" class="thong-bao"></p>
+
+      <hr>
+
+      <!-- Thông tin khách hàng -->
+      <p><strong>Thông tin giao hàng:</strong></p>
+      <input type="text" id="ho-ten" placeholder="Họ và tên">
+      <input type="tel" id="so-dt" placeholder="Số điện thoại">
+
+      <button class="nut-dat" onclick="xacNhanDat()">Xác nhận đặt hàng</button>
+      <button class="nut-huy" onclick="datLai()">Xóa giỏ hàng</button>
+      <p id="thong-bao-dat" class="thong-bao"></p>
+    </div>
+  </div>
+
+  <!-- ===== PHẦN JAVASCRIPT: XỬ LÝ TƯƠNG TÁC ===== -->
+  <script>
+    let soLuongMon = 0;
+    let tamTinh = 0;
+    let phiShip = 25000;
+    let giamGia = 0;
+
+    // Hàm cập nhật toàn bộ con số lên màn hình
+    function capNhatHoaDon() {
+      document.getElementById("so-mon").innerText = soLuongMon;
+
+      if (soLuongMon === 0) {
+        document.getElementById("tam-tinh").innerText = 0;
+        document.getElementById("phi-ship").innerText = 0;
+        document.getElementById("giam-gia").innerText = 0;
+        document.getElementById("thanh-tien").innerText = 0;
+        return;
+      }
+
+      let thanhTien = tamTinh + phiShip - giamGia;
+      if (thanhTien < 0) {
+        thanhTien = 0;
+      }
+
+      document.getElementById("tam-tinh").innerText = tamTinh.toLocaleString("vi-VN");
+      document.getElementById("phi-ship").innerText = phiShip.toLocaleString("vi-VN");
+      document.getElementById("giam-gia").innerText = giamGia.toLocaleString("vi-VN");
+      document.getElementById("thanh-tien").innerText = thanhTien.toLocaleString("vi-VN");
+    }
+
+    // Hàm thêm món (nhận giá tiền truyền từ nút bấm)
+    function themMon(gia) {
+      soLuongMon = soLuongMon + 1;
+      tamTinh = tamTinh + gia;
+      capNhatHoaDon();
+    }
+
+    // Hàm kiểm tra mã giảm giá
+    function apDungMa() {
+      // .trim() xóa khoảng trắng thừa, .toUpperCase() tự đổi thành chữ IN HOA
+      let ma = document.getElementById("o-ma").value.trim().toUpperCase();
+      let tb = document.getElementById("thong-bao-ma");
+
+      if (soLuongMon === 0) {
+        tb.innerText = "Hãy chọn ít nhất 1 món trước khi nhập mã!";
+        tb.style.color = "#ea580c";
+        return;
+      }
+
+      if (ma === "GIAM20") {
+        giamGia = 20000;
+        phiShip = 25000;
+        tb.innerText = "Đã áp dụng giảm 20.000đ!";
+        tb.style.color = "#16a34a";
+      } else if (ma === "FREESHIP") {
+        phiShip = 0;
+        giamGia = 0;
+        tb.innerText = "Đã áp dụng miễn phí giao hàng!";
+        tb.style.color = "#16a34a";
+      } else {
+        giamGia = 0;
+        phiShip = 25000;
+        tb.innerText = "Mã không hợp lệ.";
+        tb.style.color = "#dc2626";
+      }
+      capNhatHoaDon();
+    }
+
+    // Hàm xác nhận đặt hàng
+    function xacNhanDat() {
+      let ten = document.getElementById("ho-ten").value.trim();
+      let sdt = document.getElementById("so-dt").value.trim();
+      let tb = document.getElementById("thong-bao-dat");
+
+      if (soLuongMon === 0) {
+        tb.innerText = "Giỏ hàng đang trống!";
+        tb.style.color = "#dc2626";
+      } else if (ten === "" || sdt === "") {
+        tb.innerText = "Vui lòng nhập đủ họ tên và số điện thoại!";
+        tb.style.color = "#ea580c";
+      } else {
+        let tongCuoi = document.getElementById("thanh-tien").innerText;
+        tb.innerText = "Đặt thành công cho " + ten + " (" + sdt + "). Tổng thu: " + tongCuoi + "đ.";
+        tb.style.color = "#16a34a";
+      }
+    }
+
+    // Hàm xóa toàn bộ giỏ hàng
+    function datLai() {
+      soLuongMon = 0;
+      tamTinh = 0;
+      phiShip = 25000;
+      giamGia = 0;
+      document.getElementById("o-ma").value = "";
+      document.getElementById("thong-bao-ma").innerText = "";
+      document.getElementById("thong-bao-dat").innerText = "";
+      capNhatHoaDon();
+    }
+  </script>
+
+</body>
+</html>
